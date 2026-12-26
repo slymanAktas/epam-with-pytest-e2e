@@ -7,6 +7,6 @@ browser:
   timeout: 30
 
 application:
-  base_url: https://test.example.com
+  base_url: https://playground.bondaracademy.com
 
 screenshot_path: screenshots/
