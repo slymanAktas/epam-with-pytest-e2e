@@ -19,8 +19,9 @@ def setup_test(request):
 
     yield context
 
-    print("============================ TEST FINISHED ===========================")
-    for visitor in context.visitor_list:
-        for browser in visitor.browser_list:
-            browser.close()
-    TestContext.remove()
+    try:
+        for visitor in context.visitor_list:
+            for browser in visitor.browser_list:
+                browser.close()
+    finally:
+        TestContext.remove()

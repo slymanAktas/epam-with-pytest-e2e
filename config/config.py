@@ -3,7 +3,7 @@ import yaml
 
 from pathlib import Path
 
-from enums import BrowserEngines, BrowserNames
+from enums import BrowserEngines, BrowserNames, BrowserExecutionMode
 
 
 class Config:
@@ -24,7 +24,7 @@ class Config:
 
         self.ENGINE = BrowserEngines(self.browser.get("engine", "playwright"))
         self.BROWSER_NAME = BrowserNames(self.browser.get("name", "chrome"))
-        self.EXECUTION_MODE = BrowserNames(self.browser.get("mode", "local"))
+        self.EXECUTION_MODE = BrowserExecutionMode(self.browser.get("mode", "local"))
         self.GRID_URL = self.browser.get("grid_url", "http://localhost:4444")
         self.HEADLESS = self.browser.get("headless", False)
         self.TIMEOUT = self.browser.get("timeout", 30)

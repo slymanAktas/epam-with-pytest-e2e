@@ -21,5 +21,6 @@ class TesterFactory:
             case _:
                 raise ValueError(f"Unsupported flow type: {flow_type}")
 
+        print("CONTEXT IN FACTORY:", TestContext.get())
         TestContext.get().visitor_list.append(tester)
         return tester
