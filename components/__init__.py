@@ -1,1 +1,1 @@
-from pages.basepage import BasePage
+from .pages.basepage import BasePage

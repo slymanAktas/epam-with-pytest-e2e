@@ -1,8 +1,5 @@
 from __future__ import annotations
-
 from abc import ABC, abstractmethod
-
-from browsers import PlaywrightBrowser, SeleniumBrowser
 from components import BasePage
 from config import Config
 from enums import BrowserEngines, BrowserNames, BrowserExecutionMode
@@ -15,6 +12,8 @@ class Browser(ABC):
 
     @staticmethod
     def init_from(config: Config) -> Browser:
+        from browsers import SeleniumBrowser, PlaywrightBrowser
+
         match config.ENGINE:
             case BrowserEngines.PLAYWRIGHT:
                 return PlaywrightBrowser(config)

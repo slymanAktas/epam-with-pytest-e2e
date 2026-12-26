@@ -7,6 +7,6 @@ browser:
   timeout: 30
 
 application:
-  base_url: https://playground.bondaracademy.com
+  base_url: https://obiwan.upexgalaxy.com
 
 screenshot_path: screenshots/
