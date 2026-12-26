@@ -6,6 +6,27 @@ from enums import BrowserEngines, BrowserNames, BrowserExecutionMode
 
 
 class Browser(ABC):
+    """
+    Defines the common interface and shared browser lifecycle logic
+    for all browser implementations.
+
+    This design is primarily based on the Abstraction principle.
+    Client classes, including page class, should interact with the
+    Browser abstraction rather than concrete implementations such as
+    SeleniumBrowser or PlaywrightBrowser.
+
+    Clients only need to know which operations are available, such as
+    opening a page, navigating to a page, and closing the browser.
+    They do not need to know how these operations are implemented internally.
+
+    It also supports the Dependency Inversion Principle (DIP) by allowing
+    high-level test classes to depend on the Browser abstraction instead
+    of concrete browser implementations.
+
+    The class also applies the Template Method pattern by defining the
+    common browser startup workflow while delegating implementation-specific
+    steps to concrete subclasses.
+    """
 
     def __init__(self, config: Config):
         self.config = config
