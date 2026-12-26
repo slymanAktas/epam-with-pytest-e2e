@@ -1,0 +1,12 @@
+browser:
+  engine: playwright
+  name: chrome
+  mode: local
+  grid_url: http://selenium-grid:4444
+  headless: false
+  timeout: 30
+
+application:
+  base_url: https://test.example.com
+
+screenshot_path: screenshots/
