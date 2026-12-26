@@ -1,3 +1,4 @@
+from context import TestContext
 from enums import FlowType
 from visitors.api_tester import ApiTester
 from visitors.ui_tester import UiTester
@@ -8,12 +9,17 @@ class TesterFactory:
 
     @staticmethod
     def create(flow_type: FlowType):
+        tester = None
+
         match flow_type:
             case FlowType.API:
-                return ApiTester()
+                tester = ApiTester()
             case FlowType.UI:
-                return UiTester()
+                tester = UiTester()
             case FlowType.MOBILE:
-                return MobileTester()
+                tester = MobileTester()
             case _:
                 raise ValueError(f"Unsupported flow type: {flow_type}")
+
+        TestContext.get().visitor_list.append(tester)
+        return tester
