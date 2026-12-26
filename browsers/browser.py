@@ -9,6 +9,10 @@ from enums import BrowserEngines, BrowserNames, BrowserExecutionMode
 
 
 class Browser(ABC):
+
+    def __init__(self, config: Config):
+        self.config = config
+
     @staticmethod
     def init_from(config: Config) -> Browser:
         match config.ENGINE:
@@ -20,40 +24,41 @@ class Browser(ABC):
                 raise ValueError(f"Unsupported browser engine: {config.ENGINE}")
 
     def _start_browser(self):
-        which_browser = self._decide_which_browser()
-        return self._launch_browser_on(which_browser)
+        self._select_which_browser()
+        return self.select_where_to_browser_up()
 
-    def _decide_which_browser(self):
-        browser_name = Config().BROWSER_NAME
-        match browser_name:
+    def _select_which_browser(self):
+        match self.config.BROWSER_NAME:
             case BrowserNames.CHROME:
-                return self._start_chrome()
+                return self._start_with_chrome()
             case BrowserNames.FIREFOX:
-                return self._start_firefox()
+                return self._start_with_firefox()
             case _:
-                raise ValueError(f"Unsupported browser: {browser_name}")
+                raise ValueError(f"Unsupported browser: {self.config.BROWSER_NAME}")
 
-    def _launch_browser_on(self, browser_type):
-        match Config().EXECUTION_MODE:
+    def select_where_to_browser_up(self):
+        match self.config.EXECUTION_MODE:
             case BrowserExecutionMode.LOCAL:
-                return self._init_local()
+                return self._init_on_local()
             case BrowserExecutionMode.GRID:
-                 return self._init_grid()
+                return self._init_on_grid()
+            case _:
+                raise ValueError(f"Unsupported execution mode: {self.config.EXECUTION_MODE}")
 
     @abstractmethod
-    def _start_chrome(self):
+    def _start_with_chrome(self):
         pass
 
     @abstractmethod
-    def _start_firefox(self):
+    def _start_with_firefox(self):
         pass
 
     @abstractmethod
-    def _init_local(self):
+    def _init_on_local(self):
         pass
 
     @abstractmethod
-    def _init_grid(self):
+    def _init_on_grid(self):
         pass
 
     @abstractmethod

@@ -1,2 +1,6 @@
+from config import Config
+
+
 class BasePage:
-    pass
+    def __init__(self, endpoint):
+        self.url = Config().BASE_URL + endpoint
