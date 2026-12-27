@@ -8,7 +8,7 @@ from visitors.tester_factory import TesterFactory
 
 @pytest.fixture
 def tester():
-    tester = TesterFactory.create(FlowType.UI)
+    tester = TesterFactory.create(FlowType.API)
     tester.init_browser()
     tester.register()
     tester.logout()
@@ -18,13 +18,11 @@ def tester():
 class TestUserLogin:
     def test_login_user_with_valid_credentials_should_create_account(self, tester):
         tester.login()
-
         assert_that(tester.browser.get_current_url(), contains_string("/dashboard"))
 
     def test_login_user_with_empty_email_should_display_validation_errors(self, tester):
         tester.email = ""
         tester.login()
-
         login_page = LoginPage(tester.browser)
         validation_error_message = tester.browser.get_validation_error_msg(login_page.EMAIL)
         assert_that(validation_error_message, equal_to("Please fill out this field."))
@@ -32,7 +30,6 @@ class TestUserLogin:
     def test_login_user_with_empty_password_should_display_validation_errors(self, tester):
         tester.email = ""
         tester.login()
-
         login_page = LoginPage(tester.browser)
         validation_error_message = tester.browser.get_validation_error_msg(login_page.PASSWORD)
         assert_that(validation_error_message, equal_to("Please fill out this field."))
