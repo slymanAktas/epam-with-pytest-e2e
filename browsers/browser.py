@@ -117,7 +117,7 @@ class Browser(ABC):
         pass
 
     @abstractmethod
-    def is_error_msg_visible(self, excepted_msg) -> bool:
+    def has_error_msg_visible_like_that(self, excepted_msg) -> bool:
         pass
 
     @abstractmethod

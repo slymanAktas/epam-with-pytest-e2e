@@ -85,7 +85,7 @@ class PlaywrightBrowser(Browser):
     def get_current_url(self) -> str:
         return self.page.url
 
-    def is_error_msg_visible(self, excepted_msg) -> bool:
+    def has_error_msg_visible_like_that(self, excepted_msg) -> bool:
         return self.page.get_by_text(excepted_msg, exact=True).is_visible()
 
     def get_validation_error_msg(self, locator: str) -> bool:

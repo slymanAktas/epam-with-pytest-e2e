@@ -85,7 +85,7 @@ class SeleniumBrowser(Browser):
     def get_current_url(self) -> str:
         return self.driver.current_url
 
-    def is_error_msg_visible(self, excepted_msg) -> bool:
+    def has_error_msg_visible_like_that(self, excepted_msg) -> bool:
         elements = self.driver.find_elements(
             By.XPATH, f"//*[normalize-space(text())='{excepted_msg}']"
         )
