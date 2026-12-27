@@ -15,6 +15,7 @@ class SeleniumBrowser(Browser):
         self.config = config
         self.browser_type = None
         self.driver = self._start_browser()
+        self.wait = SeleniumWait(self.driver)
 
     def _start_with_chrome(self):
         self.browser_type = webdriver.Chrome
@@ -44,35 +45,40 @@ class SeleniumBrowser(Browser):
 
     def go_to(self, page: BasePage):
         self.driver.go_to(page.url)
-        self.wait_for_page_load()
+        self.wait.until_for_page_load()
 
     def click_to(self, element: WebElement):
-        self.wait_for_visible_of(element)
-        self.wait_until_clickable(element)
+        self.wait.until_for_visible_of(element)
+        self.wait.until_until_clickable(element)
         element.click()
-        self.wait_for_page_load()
+        self.wait.until_for_page_load()
 
     def click_to_by(self, by: tuple[str, str]):
-        self.visibility_wait(by)
-        self.wait_for_presence_of(by)
+        self.wait.visibility_wait(by)
+        self.wait.until_for_presence_of(by)
         self.driver.find_element(by).click()
-        self.wait_for_page_load()
+        self.wait.until_for_page_load()
 
     def type(self, element, text):
-        self.wait_for_visible_of(element)
+        self.wait.until_for_visible_of(element)
         element.send_keys(text)
-        self.wait_for_page_load()
+        self.wait.until_for_page_load()
 
     def close(self):
         self.driver.close()
         self.driver.quit()
 
+
+class SeleniumWait:
+    def __init__(self, driver):
+        self.driver = driver
+
     # Wait for WebElement
 
-    def wait_for_visible_of(self, element: WebElement, seconds: int = 3):
+    def until_for_visible_of(self, element: WebElement, seconds: int = 3):
         return WebDriverWait(self.driver, seconds).until(EC.visibility_of(element))
 
-    def wait_until_clickable(self, element: WebElement, seconds: int = 5):
+    def until_until_clickable(self, element: WebElement, seconds: int = 5):
         return WebDriverWait(self.driver, seconds).until(EC.element_to_be_clickable(element))
 
     # Wait for By
@@ -84,14 +90,14 @@ class SeleniumBrowser(Browser):
     def wait_for_visibility_of(self, by: tuple[str, str], seconds: int = 5):
         return WebDriverWait(self.driver, seconds).until(EC.visibility_of_element_located(by))
 
-    def wait_for_presence_of(self, by: tuple[str, str], seconds: int = 5):
+    def until_for_presence_of(self, by: tuple[str, str], seconds: int = 5):
         return WebDriverWait(self.driver, seconds).until(EC.presence_of_element_located(by))
 
     # Wait for page
     from selenium.webdriver.support.ui import WebDriverWait
     from selenium.webdriver.support import expected_conditions as EC
 
-    def wait_for_page_load(self, timeout: int = 10, spinner: tuple[str, str] = None):
+    def until_for_page_load(self, timeout: int = 10, spinner: tuple[str, str] = None):
         wait = WebDriverWait(self.driver, timeout)
 
         # Wait until document is fully loaded
