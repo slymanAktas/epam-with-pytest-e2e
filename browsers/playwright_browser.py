@@ -37,14 +37,11 @@ class PlaywrightBrowser(Browser):
         return self
 
     def close(self):
-        if self.page:
-            self.page.close()
-
         if self.context:
             self.context.close()
 
-        if TestContext.get().playwright_browser is not None:
-            TestContext.get().playwright_browser.close()
+        if self.browser:
+            self.browser.close()
 
     def find_element(self, locator):
         strategy, value = locator
@@ -87,4 +84,3 @@ class PlaywrightBrowser(Browser):
 
     def get_validation_error_msg(self, locator: str) -> bool:
         return self.find_element(locator).evaluate("(element) => element.validationMessage")
-

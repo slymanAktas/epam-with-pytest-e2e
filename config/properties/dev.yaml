@@ -1,5 +1,5 @@
 browser:
-  engine: playwright
+  engine: selenium
   name: firefox
   mode: local
   grid_url: http://localhost:4444

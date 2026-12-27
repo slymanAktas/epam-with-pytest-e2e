@@ -1,8 +1,23 @@
+import os
+
 import pytest
 from playwright.sync_api import sync_playwright
 from pyfiglet import Figlet
 from config import Config
 from context import TestContext
+
+
+def pytest_addoption(parser):
+    parser.addoption(
+        "--env",
+        action="store",
+        default="dev",
+        help="Environment: dev or test"
+    )
+
+
+def pytest_configure(config):
+    os.environ["ENV"] = config.getoption("--env")
 
 
 def pytest_sessionstart(session):
@@ -17,6 +32,7 @@ def pytest_sessionstart(session):
 def playwright_inst():
     with sync_playwright() as playwright:
         yield playwright
+
 
 @pytest.fixture(autouse=True)
 def setup_test(request, playwright_inst):
