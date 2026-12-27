@@ -46,6 +46,9 @@ class PlaywrightBrowser(Browser):
         if self.browser:
             self.browser.close()
 
+    def take_screenshot(self, path):
+        self.page.screenshot(path=str(path))
+
     def find_element(self, locator):
         strategy, value = locator
 

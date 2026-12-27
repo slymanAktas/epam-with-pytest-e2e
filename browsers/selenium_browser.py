@@ -37,6 +37,9 @@ class SeleniumBrowser(Browser):
         self.driver.close()
         self.driver.quit()
 
+    def take_screenshot(self, path):
+        self.driver.save_screenshot(str(path))
+
     def find_element(self, locator):
         strategy, value = locator
 
@@ -90,6 +93,7 @@ class SeleniumBrowser(Browser):
 
     def get_validation_error_msg(self, element: WebElement) -> bool:
         return self.driver.execute_script("return arguments[0].validationMessage;", self.find_element(element))
+
 
 class ExtraSeleniumWaits:
     def __init__(self, driver):

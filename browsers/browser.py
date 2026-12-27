@@ -85,6 +85,10 @@ class Browser(ABC):
         pass
 
     @abstractmethod
+    def take_screenshot(self, path):
+        pass
+
+    @abstractmethod
     def find_element(self, locator):
         pass
 
