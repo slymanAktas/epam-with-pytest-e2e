@@ -36,3 +36,9 @@ class TestContext:
     def remove(cls):
         if hasattr(cls._contexts, "instance"):
             del cls._contexts.instance
+
+    @classmethod
+    def close_all_browser(cls):
+        for visitor in cls.get().visitor_list:
+            for browser in visitor.browser_list:
+                browser.close()

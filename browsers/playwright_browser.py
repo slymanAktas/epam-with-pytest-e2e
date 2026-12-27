@@ -18,6 +18,7 @@ class PlaywrightBrowser(Browser):
         self.browser = self._start_browser()
         self.context: Optional[BrowserContext] = None
         self.page: Optional[Page] = None
+        self.tracing_started = False
 
     def _start_with_chrome(self):
         self.browser_type = self.playwright.chromium
@@ -33,6 +34,8 @@ class PlaywrightBrowser(Browser):
 
     def start(self) -> Browser:
         self.context = self.browser.new_context()
+        self.context.tracing.start(screenshots=True, snapshots=True, sources=True)
+        self.tracing_started = True
         self.page: Page = self.context.new_page()
         return self
 
