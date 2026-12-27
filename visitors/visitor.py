@@ -1,7 +1,7 @@
 from abc import ABC
 from typing import Optional
 from faker import Faker
-from browsers import Browser
+from browsers.browser import Browser
 from browsers.browser_factory import BrowserFactory
 from config import Config
 

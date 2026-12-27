@@ -4,7 +4,7 @@ from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
-from browsers import Browser
+from browsers.browser import Browser
 from components import BasePage
 from config import Config
 from selenium.webdriver.common.by import By
@@ -87,6 +87,9 @@ class SeleniumBrowser(Browser):
             By.XPATH, f"//*[normalize-space(text())='{excepted_msg}']"
         )
         return any(element.is_displayed() for element in elements)
+
+    def get_validation_error_msg(self, element: WebElement) -> bool:
+        return self.driver.execute_script("(element) => element.validationMessage", element)
 
     class ExtraSeleniumWaits:
         def __init__(self, driver):

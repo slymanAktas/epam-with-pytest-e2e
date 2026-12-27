@@ -115,3 +115,7 @@ class Browser(ABC):
     @abstractmethod
     def is_error_msg_visible(self, excepted_msg) -> bool:
         pass
+
+    @abstractmethod
+    def get_validation_error_msg(self, element) -> bool:
+        pass

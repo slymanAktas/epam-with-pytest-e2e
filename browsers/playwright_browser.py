@@ -1,10 +1,10 @@
 from typing import Optional
 
-from browsers import Browser
+from browsers.browser import Browser
 from playwright.sync_api import BrowserContext, Page, Locator
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
-from components import BasePage
+from components.pages.basepage import BasePage
 from config import Config
 from context import TestContext
 
@@ -84,3 +84,7 @@ class PlaywrightBrowser(Browser):
 
     def is_error_msg_visible(self, excepted_msg) -> bool:
         return self.page.get_by_text(excepted_msg, exact=True).is_visible()
+
+    def get_validation_error_msg(self, locator: str) -> bool:
+        return self.find_element(locator).evaluate("(element) => element.validationMessage")
+

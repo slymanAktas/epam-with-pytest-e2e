@@ -1,4 +1,4 @@
-from browsers import Browser
+from browsers.browser import Browser
 from components import BasePage
 from visitors.visitor import Visitor
 

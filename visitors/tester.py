@@ -28,6 +28,10 @@ class Tester(Visitor, ABC):
         pass
 
     @abstractmethod
+    def logout(self):
+        pass
+
+    @abstractmethod
     def create_task(self):
         pass
 

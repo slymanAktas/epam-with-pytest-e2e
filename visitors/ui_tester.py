@@ -1,5 +1,8 @@
+from components.pages.dashboard_page import DashBoardPage
+from components.pages.login_page import LoginPage
 from components.pages.register_page import RegisterPage
 from .tester import Tester
+
 
 class UiTester(Tester):
     def register(self):
@@ -10,7 +13,17 @@ class UiTester(Tester):
         self.browser.wait_until_url_changes(register_page.url)
 
     def login(self):
-        pass
+        login_page = LoginPage(self.browser)
+        self.browser.go_to(login_page)
+        login_page.fill_login_form(self)
+        login_page.click_sign_in_btn()
+        self.browser.wait_until_url_changes(login_page.url)
+
+    def logout(self):
+        dashboard_page = DashBoardPage(self.browser)
+        self.browser.go_to(dashboard_page)
+        dashboard_page.open_account_menu().click_logout_btn()
+        self.browser.wait_until_url_changes(dashboard_page.url)
 
     def create_task(self):
         pass

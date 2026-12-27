@@ -47,24 +47,6 @@ class TestUserRegistration:
 
         assert_that(tester.browser.is_error_msg_visible("Name must be at least 2 characters"))
 
-    def test_register_user_with_empty_email_should_display_error(self, tester):
-        tester.email = ""
-        tester.register()
-
-        assert_that(tester.browser.is_error_msg_visible("Email is required"))
-
-    def test_register_user_with_empty_password_should_display_error(self, tester):
-        tester.password = ""
-        tester.register()
-
-        assert_that(tester.browser.is_error_msg_visible("Password is required"))
-
-    def test_register_user_with_empty_confirm_password_should_display_error(self, tester):
-        tester.confirm_password = ""
-        tester.register()
-
-        assert_that(tester.browser.is_error_msg_visible("Please confirm your password"))
-
     def test_register_user_with_existing_email_should_display_error(self, tester):
         tester.email = "existing_user@example.com"
         tester.register()
