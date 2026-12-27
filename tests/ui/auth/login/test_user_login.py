@@ -1,4 +1,6 @@
+
 import pytest
+import allure
 from hamcrest import assert_that, contains_string, equal_to
 
 from components.pages.login_page import LoginPage
@@ -15,6 +17,9 @@ def tester():
     return tester
 
 
+@allure.epic("Authentication")
+@allure.feature("User Login")
+@allure.label("layer", "UI")
 class TestUserLogin:
     def test_login_user_with_valid_credentials_should_create_account(self, tester):
         tester.login()

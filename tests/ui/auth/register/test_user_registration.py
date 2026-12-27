@@ -1,4 +1,6 @@
+
 import pytest
+import allure
 from hamcrest import assert_that, contains_string, equal_to
 
 from enums import FlowType
@@ -11,6 +13,9 @@ def tester():
     return tester.init_browser()
 
 
+@allure.epic("Authentication")
+@allure.feature("User Registration")
+@allure.label("layer", "UI")
 class TestUserRegistration:
     def test_register_user_with_valid_credentials_should_create_account(self, tester):
         tester.register()

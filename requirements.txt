@@ -1,3 +1,6 @@
+allure-pytest==2.16.2
+allure-python-commons==2.16.2
+assertpy==2.36.1
 attrs==26.1.0
 certifi==2026.11.20
 Faker==40.83.0
@@ -11,6 +14,7 @@ playwright==1.66.1
 pluggy==1.7.0
 pyfiglet==1.0.4
 Pygments==2.21.1
+PyHamcrest==2.1.0
 PySocks==1.7.1
 pytest==9.2.0
 PyYAML==6.0.5
