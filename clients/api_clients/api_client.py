@@ -13,6 +13,10 @@ class ApiClient(ABC):
         pass
 
     @abstractmethod
+    def close(self):
+        pass
+
+    @abstractmethod
     def get(self):
         pass
 

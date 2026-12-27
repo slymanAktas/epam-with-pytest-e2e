@@ -1,3 +1,5 @@
+from datetime import datetime
+from pathlib import Path
 from typing import Optional
 
 from clients.browsers.browser import Browser
@@ -19,6 +21,7 @@ class PlaywrightBrowser(Browser):
         self.context: Optional[BrowserContext] = None
         self.page: Optional[Page] = None
         self.tracing_started = False
+        self.trace_path: Optional[Path] = None
 
     def _start_with_chrome(self):
         self.browser_type = self.playwright.chromium
@@ -41,6 +44,15 @@ class PlaywrightBrowser(Browser):
 
     def close(self):
         if self.context:
+            if self.tracing_started:
+                trace_dir = Path("artifacts/traces")
+                trace_dir.mkdir(parents=True, exist_ok=True)
+
+                self.trace_path = trace_dir / f"{TestContext.get().scenario_name}_{datetime.now().strftime("%Y-%m-%d_%H-%M")}.zip"
+
+                self.context.tracing.stop(path=str(self.trace_path))
+                self.tracing_started = False
+
             self.context.close()
 
         if self.browser:

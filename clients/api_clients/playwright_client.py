@@ -11,12 +11,16 @@ class PlaywrightApiClient(ApiClient):
 
     def start(self, playwright_browser: PlaywrightBrowser = None):
         if playwright_browser is None:
-            self.api_client = TestContext.get().playwright.request.new_context()
+            self.api_client = TestContext.get().playwright.request.new_context(base_url=self.config.BASE_URL)
         else:
             self.api_client = playwright_browser.context.request
 
         self.api_client.tracing.start()
         return self
+
+    def close(self):
+        self.api_client.dispose()
+        self.api_client.tracing.stop(path="api-trace.zip")
 
     def get(self):
         pass

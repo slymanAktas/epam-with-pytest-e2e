@@ -16,6 +16,9 @@ class RequestsApiClient(ApiClient):
         self.session.verify = True
         return self
 
+    def close(self):
+        self.session.close()
+
     def get(self):
         pass
 

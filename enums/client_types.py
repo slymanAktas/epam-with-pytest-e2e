@@ -13,5 +13,5 @@ class BrowserExecutionMode(Enum):
     GRID = "grid"
 
 class ApiClientTypes(Enum):
-    PLAYWRIGHT_CLIENT = "playwright-api-client"
-    REQUESTS_CLIENT = "requests-api-client"
+    PLAYWRIGHT_CLIENT = "playwright"
+    REQUESTS_CLIENT = "requests"
