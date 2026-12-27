@@ -1,4 +1,4 @@
-from browsers.browser import Browser
+from clients.browsers.browser import Browser
 from components import BasePage
 
 

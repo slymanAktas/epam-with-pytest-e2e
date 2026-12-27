@@ -4,6 +4,7 @@ import yaml
 from pathlib import Path
 
 from enums import BrowserEngines, BrowserNames, BrowserExecutionMode
+from enums.client_types import ApiClientTypes
 
 
 class Config:
@@ -23,6 +24,7 @@ class Config:
         self.application = self.properties.get("application", {})
 
         self.ENGINE = BrowserEngines(self.browser.get("engine", "playwright"))
+        self.API_CLIENT = ApiClientTypes(self.browser.get("api_client", "playwright"))
         self.BROWSER_NAME = BrowserNames(self.browser.get("name", "chrome"))
         self.EXECUTION_MODE = BrowserExecutionMode(self.browser.get("mode", "local"))
         self.GRID_URL = self.browser.get("grid_url", "http://localhost:4444")

@@ -4,7 +4,7 @@ from selenium.webdriver.remote.webelement import WebElement
 from selenium.webdriver.support import expected_conditions as EC
 from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
-from browsers.browser import Browser
+from clients.browsers.browser import Browser
 from components import BasePage
 from config import Config
 from selenium.webdriver.common.by import By
@@ -121,8 +121,6 @@ class ExtraSeleniumWaits:
         return WebDriverWait(self.driver, seconds).until(EC.presence_of_element_located(by))
 
     # Wait for page
-    from selenium.webdriver.support.ui import WebDriverWait
-    from selenium.webdriver.support import expected_conditions as EC
 
     def until_for_page_load(self, timeout: int = 10, spinner: tuple[str, str] = None):
         wait = WebDriverWait(self.driver, timeout)

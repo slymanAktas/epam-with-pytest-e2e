@@ -1,6 +1,6 @@
 from typing import Optional
 
-from browsers.browser import Browser
+from clients.browsers.browser import Browser
 from playwright.sync_api import BrowserContext, Page, Locator
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 

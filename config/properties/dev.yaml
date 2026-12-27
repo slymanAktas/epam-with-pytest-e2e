@@ -1,5 +1,6 @@
 browser:
   engine: selenium
+  api_client: requests
   name: firefox
   mode: local
   grid_url: http://localhost:4444

@@ -1,5 +1,6 @@
 browser:
   engine: playwright
+  api_client: playwright
   name: chrome
   mode: local
   grid_url: http://selenium-grid:4444

@@ -11,3 +11,7 @@ class BrowserNames(Enum):
 class BrowserExecutionMode(Enum):
     LOCAL = "local"
     GRID = "grid"
+
+class ApiClientTypes(Enum):
+    PLAYWRIGHT_CLIENT = "playwright-api-client"
+    REQUESTS_CLIENT = "requests-api-client"

@@ -4,7 +4,7 @@ from playwright.sync_api import Browser as PlaywrightBrowserInstance, Playwright
 from typing import Optional, TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from browsers.browser import Browser as BrowserAbstraction
+    from clients.browsers.browser import Browser as BrowserAbstraction
 
 
 class TestContext:
