@@ -23,7 +23,7 @@ def tester():
 class TestUserLogin:
     def test_login_user_with_valid_credentials_should_create_account(self, tester):
         tester.login()
-        assert_that(tester.browser.get_current_url(), contains_string("/1dashboard"))
+        assert_that(tester.browser.get_current_url(), contains_string("/dashboard"))
 
     def test_login_user_with_empty_email_should_display_validation_errors(self, tester):
         tester.email = ""
