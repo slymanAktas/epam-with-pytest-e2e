@@ -1,4 +1,10 @@
+from __future__ import annotations
 from threading import local
+from playwright.sync_api import Browser as PlaywrightBrowserInstance, Playwright, Page
+from typing import Optional, TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from browsers import Browser as BrowserAbstraction
 
 
 class TestContext:
@@ -6,8 +12,10 @@ class TestContext:
 
     def __init__(self, scenario_name):
         self.scenario_name = scenario_name
-        self.browser = None
-        self.page = None
+        self.browser: Optional[BrowserAbstraction] = None
+        self.playwright: Optional[Playwright] = None
+        self.playwright_browser: Optional[PlaywrightBrowserInstance] = None
+        self.page: Optional[Page] = None
         self.test_data = {}
         self.all_responses = {}
         self.last_response = None

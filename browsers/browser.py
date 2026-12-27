@@ -1,8 +1,13 @@
 from __future__ import annotations
 from abc import ABC, abstractmethod
-from components import BasePage
 from config import Config
-from enums import BrowserEngines, BrowserNames, BrowserExecutionMode
+from context import TestContext
+from enums import BrowserNames, BrowserExecutionMode
+
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from components.pages.basepage import BasePage
 
 
 class Browser(ABC):
@@ -31,18 +36,6 @@ class Browser(ABC):
     def __init__(self, config: Config):
         self.config = config
 
-    @staticmethod
-    def init_from(config: Config) -> Browser:
-        from browsers import SeleniumBrowser, PlaywrightBrowser
-
-        match config.ENGINE:
-            case BrowserEngines.PLAYWRIGHT:
-                return PlaywrightBrowser(config)
-            case BrowserEngines.SELENIUM:
-                return SeleniumBrowser(config)
-            case _:
-                raise ValueError(f"Unsupported browser engine: {config.ENGINE}")
-
     def _start_browser(self):
         self._select_which_browser()
         return self.select_where_to_browser_up()
@@ -50,11 +43,13 @@ class Browser(ABC):
     def _select_which_browser(self):
         match self.config.BROWSER_NAME:
             case BrowserNames.CHROME:
-                return self._start_with_chrome()
+                browser =  self._start_with_chrome()
             case BrowserNames.FIREFOX:
-                return self._start_with_firefox()
+                browser =  self._start_with_firefox()
             case _:
                 raise ValueError(f"Unsupported browser: {self.config.BROWSER_NAME}")
+        TestContext.get().playwright_browser = browser
+        return browser
 
     def select_where_to_browser_up(self):
         match self.config.EXECUTION_MODE:
@@ -82,11 +77,23 @@ class Browser(ABC):
         pass
 
     @abstractmethod
-    def open(self, page: BasePage) -> Browser:
+    def start(self) -> Browser:
+        pass
+
+    @abstractmethod
+    def find_element(self, locator):
         pass
 
     @abstractmethod
     def go_to(self, page: BasePage) -> BasePage:
+        pass
+
+    @abstractmethod
+    def click_to(self, element) -> BasePage:
+        pass
+
+    @abstractmethod
+    def type(self, element, text) -> BasePage:
         pass
 
     @abstractmethod
