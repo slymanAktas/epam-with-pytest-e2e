@@ -13,6 +13,7 @@ class Visitor(ABC):
         self.name = self.faker.name()
         self.email = self.faker.email(domain="epam.com")
         self.password = self.faker.password()
+        self.confirm_password = self.password
         self.bearer_token = bearer_token
         self.is_online = is_online
         self.browser: Optional[Browser] = None

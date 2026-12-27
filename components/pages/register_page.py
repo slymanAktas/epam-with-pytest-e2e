@@ -17,7 +17,7 @@ class RegisterPage(BasePage):
         self.browser.type(self.browser.find_element(self.NAME), visitor.name)
         self.browser.type(self.browser.find_element(self.EMAIL), visitor.email)
         self.browser.type(self.browser.find_element(self.PASSWORD), visitor.password)
-        self.browser.type(self.browser.find_element(self.CONFIRM_PASSWORD), visitor.password)
+        self.browser.type(self.browser.find_element(self.CONFIRM_PASSWORD), visitor.confirm_password)
 
     def click_create_account_btn(self):
         self.browser.click_to(self.browser.find_element(self.CREATE_ACCOUNT))

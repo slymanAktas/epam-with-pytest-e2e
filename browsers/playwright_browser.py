@@ -1,7 +1,8 @@
 from typing import Optional
 
 from browsers import Browser
-from playwright.sync_api import sync_playwright, BrowserContext, Page, Locator
+from playwright.sync_api import BrowserContext, Page, Locator
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 
 from components import BasePage
 from config import Config
@@ -35,6 +36,16 @@ class PlaywrightBrowser(Browser):
         self.page: Page = self.context.new_page()
         return self
 
+    def close(self):
+        if self.page:
+            self.page.close()
+
+        if self.context:
+            self.context.close()
+
+        if TestContext.get().playwright_browser is not None:
+            TestContext.get().playwright_browser.close()
+
     def find_element(self, locator):
         strategy, value = locator
 
@@ -58,12 +69,18 @@ class PlaywrightBrowser(Browser):
         element.type(text)
         return self
 
-    def close(self):
-        if self.page:
-            self.page.close()
+    def wait_until_url_to_be(self, url):
+        self.page.wait_for_url(url)
 
-        if self.context:
-            self.context.close()
+    def wait_until_url_changes(self, current_url: str, timeout: int = 5000):
+        try:
+            self.page.wait_for_function("(url) => window.location.href !== url", arg=current_url, timeout=timeout)
+            return True
+        except PlaywrightTimeoutError:
+            return False
 
-        if TestContext.get().playwright_browser is not None:
-            TestContext.get().playwright_browser.close()
+    def get_current_url(self) -> str:
+        return self.page.url
+
+    def is_error_msg_visible(self, excepted_msg) -> bool:
+        return self.page.get_by_text(excepted_msg, exact=True).is_visible()

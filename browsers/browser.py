@@ -43,9 +43,9 @@ class Browser(ABC):
     def _select_which_browser(self):
         match self.config.BROWSER_NAME:
             case BrowserNames.CHROME:
-                browser =  self._start_with_chrome()
+                browser = self._start_with_chrome()
             case BrowserNames.FIREFOX:
-                browser =  self._start_with_firefox()
+                browser = self._start_with_firefox()
             case _:
                 raise ValueError(f"Unsupported browser: {self.config.BROWSER_NAME}")
         TestContext.get().playwright_browser = browser
@@ -81,6 +81,10 @@ class Browser(ABC):
         pass
 
     @abstractmethod
+    def close(self):
+        pass
+
+    @abstractmethod
     def find_element(self, locator):
         pass
 
@@ -97,5 +101,17 @@ class Browser(ABC):
         pass
 
     @abstractmethod
-    def close(self):
+    def wait_until_url_to_be(self, url):
+        pass
+
+    @abstractmethod
+    def wait_until_url_changes(self, current_url):
+        pass
+
+    @abstractmethod
+    def get_current_url(self) -> str:
+        pass
+
+    @abstractmethod
+    def is_error_msg_visible(self, excepted_msg) -> bool:
         pass

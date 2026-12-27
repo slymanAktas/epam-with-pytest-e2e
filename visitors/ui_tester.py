@@ -7,6 +7,7 @@ class UiTester(Tester):
         self.browser.go_to(register_page)
         register_page.fill_registration_form(self)
         register_page.click_create_account_btn()
+        self.browser.wait_until_url_changes(register_page.url)
 
     def login(self):
         pass
