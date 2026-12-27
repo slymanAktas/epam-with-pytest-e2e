@@ -49,7 +49,7 @@ class SeleniumBrowser(Browser):
                 raise ValueError(f"Unsupported locator strategy: {strategy}")
 
     def go_to(self, page: BasePage):
-        self.driver.go_to(page.url)
+        self.driver.get(page.url)
         self.wait.until_for_page_load()
 
     def click_to(self, element: WebElement):
@@ -89,43 +89,43 @@ class SeleniumBrowser(Browser):
         return any(element.is_displayed() for element in elements)
 
     def get_validation_error_msg(self, element: WebElement) -> bool:
-        return self.driver.execute_script("(element) => element.validationMessage", element)
+        return self.driver.execute_script("return arguments[0].validationMessage;", self.find_element(element))
 
-    class ExtraSeleniumWaits:
-        def __init__(self, driver):
-            self.driver = driver
+class ExtraSeleniumWaits:
+    def __init__(self, driver):
+        self.driver = driver
 
-        # Wait for WebElement
+    # Wait for WebElement
 
-        def until_for_visible_of(self, element: WebElement, seconds: int = 3):
-            return WebDriverWait(self.driver, seconds).until(EC.visibility_of(element))
+    def until_for_visible_of(self, element: WebElement, seconds: int = 3):
+        return WebDriverWait(self.driver, seconds).until(EC.visibility_of(element))
 
-        def until_until_clickable(self, element: WebElement, seconds: int = 5):
-            return WebDriverWait(self.driver, seconds).until(EC.element_to_be_clickable(element))
+    def until_until_clickable(self, element: WebElement, seconds: int = 5):
+        return WebDriverWait(self.driver, seconds).until(EC.element_to_be_clickable(element))
 
-        # Wait for By
+    # Wait for By
 
-        def visibility_wait(self, by: tuple[str, str], timeout: int = 5) -> WebElement:
-            return (
-                WebDriverWait(self.driver, timeout, poll_frequency=0.1, ignored_exceptions=(NoSuchElementException,))
-                .until(EC.visibility_of_element_located(by)))
+    def visibility_wait(self, by: tuple[str, str], timeout: int = 5) -> WebElement:
+        return (
+            WebDriverWait(self.driver, timeout, poll_frequency=0.1, ignored_exceptions=(NoSuchElementException,))
+            .until(EC.visibility_of_element_located(by)))
 
-        def wait_for_visibility_of(self, by: tuple[str, str], seconds: int = 5):
-            return WebDriverWait(self.driver, seconds).until(EC.visibility_of_element_located(by))
+    def wait_for_visibility_of(self, by: tuple[str, str], seconds: int = 5):
+        return WebDriverWait(self.driver, seconds).until(EC.visibility_of_element_located(by))
 
-        def until_for_presence_of(self, by: tuple[str, str], seconds: int = 5):
-            return WebDriverWait(self.driver, seconds).until(EC.presence_of_element_located(by))
+    def until_for_presence_of(self, by: tuple[str, str], seconds: int = 5):
+        return WebDriverWait(self.driver, seconds).until(EC.presence_of_element_located(by))
 
-        # Wait for page
-        from selenium.webdriver.support.ui import WebDriverWait
-        from selenium.webdriver.support import expected_conditions as EC
+    # Wait for page
+    from selenium.webdriver.support.ui import WebDriverWait
+    from selenium.webdriver.support import expected_conditions as EC
 
-        def until_for_page_load(self, timeout: int = 10, spinner: tuple[str, str] = None):
-            wait = WebDriverWait(self.driver, timeout)
+    def until_for_page_load(self, timeout: int = 10, spinner: tuple[str, str] = None):
+        wait = WebDriverWait(self.driver, timeout)
 
-            # Wait until document is fully loaded
-            wait.until(lambda driver: driver.execute_script("return document.readyState") == "complete")
+        # Wait until document is fully loaded
+        wait.until(lambda driver: driver.execute_script("return document.readyState") == "complete")
 
-            # Wait until spinner disappears, if provided
-            if spinner:
-                wait.until(EC.invisibility_of_element_located(spinner))
+        # Wait until spinner disappears, if provided
+        if spinner:
+            wait.until(EC.invisibility_of_element_located(spinner))

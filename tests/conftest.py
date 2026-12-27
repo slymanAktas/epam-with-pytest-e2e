@@ -6,9 +6,11 @@ from context import TestContext
 
 
 def pytest_sessionstart(session):
-    figlet = Figlet()
-    print(figlet.renderText("EPAM"))
-    print(figlet.renderText(f"Env: {Config().environment.upper()}"))
+    figlet = Figlet(width=200)
+    print(figlet.renderText(f"Via :  {Config().ENGINE.name.upper().strip()}"))
+    print(figlet.renderText(f"With:  {Config().BROWSER_NAME.name.upper()}"))
+    print(figlet.renderText(f"Env :  {Config().environment.upper()}"))
+    print(figlet.renderText("For  :  EPAM"))
 
 
 @pytest.fixture(scope="session")
