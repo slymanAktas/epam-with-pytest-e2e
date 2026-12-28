@@ -36,5 +36,5 @@ class TestUserLogin:
         tester.email = ""
         tester.login()
         login_page = LoginPage(tester.browser)
-        validation_error_message = tester.browser.get_validation_error_msg(login_page.PASSWORD)
+        validation_error_message = tester.browser.get_validation_error_msg(login_page.EMAIL)
         assert_that(validation_error_message, equal_to("Please fill out this field."))

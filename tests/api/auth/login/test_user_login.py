@@ -29,29 +29,29 @@ class TestUserLogin:
     def test_login_user_with_invalid_password_should_return_401(self, tester):
         tester.email = "nonexisting@epam.com"
         response = tester.login()
-        assert_that(response.status_code, equal_to(401))
+        assert_that(tester.api_client.status(response), equal_to(401))
 
     def test_login_user_with_non_existing_email_should_return_401(self, tester):
         tester.email = "nonexisting@epam.com"
         response = tester.login()
-        assert_that(response.status_code, equal_to(401))
+        assert_that(tester.api_client.status(response), equal_to(401))
 
     def test_login_user_with_invalid_email_format_should_return_400(self, tester):
         tester.email = "invalid-email"
         response = tester.login()
-        assert_that(response.status_code, equal_to(400))
+        assert_that(tester.api_client.status(response), equal_to(400))
 
     def test_login_user_without_email_should_return_400(self, tester):
         tester.email = ""
         response = tester.login()
-        assert_that(response.status_code, equal_to(400))
+        assert_that(tester.api_client.status(response), equal_to(400))
 
     def test_login_user_with_wrong_password_should_return_401(self, tester):
         tester.password = "wrong_password"
         response = tester.login()
-        assert_that(response.status_code, equal_to(401))
+        assert_that(tester.api_client.status(response), equal_to(401))
 
     def test_login_user_without_password_should_return_400(self, tester):
         tester.password = ""
         response = tester.login()
-        assert_that(response.status_code, equal_to(400))
+        assert_that(tester.api_client.status(response), equal_to(400))
