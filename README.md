@@ -1,10 +1,35 @@
-# EPAM Python E2E Automation Framework
+# 🚀 EPAM Python E2E Automation Framework
 
-A Python-based test automation framework supporting API, UI and Mobile testing.
+<p align="center">
+  <strong>A unified automation framework for API, UI and Mobile testing.</strong>
+  <br>
+  Built with Python, designed for flexibility and reliable test execution.
+</p>
 
-Supports both **Playwright and Selenium**, with parallel execution and Allure reporting.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.10-blue?logo=python&logoColor=white">
+  <img src="https://img.shields.io/badge/Pytest-9.2-0A9EDC?logo=pytest&logoColor=white">
+  <img src="https://img.shields.io/badge/Playwright-Supported-2EAD33?logo=playwright&logoColor=white">
+  <img src="https://img.shields.io/badge/Selenium-Supported-43B02A?logo=selenium&logoColor=white">
+  <img src="https://img.shields.io/badge/Allure-Reporting-FF6A00">
+</p>
 
-## Installation
+---
+
+## ✨ Features
+
+| | Feature | Description |
+|---|---|---|
+| 🌐 | **Multi-Engine** | Run the same UI tests with Playwright or Selenium. |
+| 🔌 | **API Testing** | Reusable API clients and request handling. |
+| 🖥️ | **UI Testing** | Page-based UI automation. |
+| 📱 | **Mobile Testing** | Dedicated mobile testing structure. |
+| ⚡ | **Parallel Execution** | Execute tests concurrently with pytest-xdist. |
+| 📊 | **Allure Reporting** | Detailed test reports and execution results. |
+| 📸 | **Failure Artifacts** | Automatic screenshots, traces and stdout attachments. |
+| 🐳 | **Selenium Grid** | Remote browser execution with Docker Compose. |
+
+## 🛠️ Installation
 
 Clone the repository and install the dependencies:
 
@@ -15,7 +40,7 @@ cd epam-with-pytest-e2e
 # Create virtual environment
 python -m venv .venv
 
-# Activate virtual environment (macOS/Linux)
+# Activate environment (macOS/Linux)
 source .venv/bin/activate
 
 # Install dependencies
@@ -25,7 +50,7 @@ pip install -r requirements.txt
 python -m playwright install
 ```
 
-## Running Tests
+## ▶️ Running Tests
 
 Run all tests using pytest:
 
@@ -46,15 +71,39 @@ pytest -n auto --engine=selenium
 pytest -n auto --env=dev --engine=selenium
 ```
 
+**Available Parameters**
+
 | Parameter | Description | Default |
 |---|---|---|
 | `-n auto` | Parallel execution | - |
 | `--env` | Environment (`dev`, `test`) | `test` |
 | `--engine` | Browser engine (`playwright`, `selenium`) | Config value |
 
-The same test suite can run with either Playwright or Selenium by simply changing the engine parameter.
+💡 The same test suite supports both Playwright and Selenium. Simply switch the engine using `--engine`, without changing your test cases.
 
-## Allure Reports
+## 🐳 Selenium Grid (Optional)
+
+For remote browser execution, a Selenium Grid setup is available via [Docker Compose](docker-compose.yml).
+
+**Start Selenium Grid with 10 Chrome and 10 Firefox nodes:**
+
+```bash
+docker compose up -d --scale chrome=10 --scale firefox=10
+```
+
+**Grid Console:**
+
+[http://localhost:4444](http://localhost:4444)
+
+**Stop Selenium Grid:**
+
+```bash
+docker compose down
+```
+
+> 💡 Selenium Grid is optional and can be started whenever remote browser execution is needed.
+
+## 📊 Allure Reports
 
 Test results are automatically collected in `allure-results`.
 
@@ -70,15 +119,17 @@ allure serve allure-results
 allure generate allure-results --clean -o allure-report
 ```
 
-<img src="docs/images/allure_example.png" width="600" alt="Allure Report">
+<p align="center">
+  <img src="docs/images/allure_example.png" width="750" alt="Allure Report">
+</p>
 
-## Failure Artifacts
+## 🔍 Failure Artifacts
 
 When a UI test fails, the framework automatically attaches the following artifacts to the Allure report:
 
-- Screenshot
-- Playwright Trace
-- stdout
+- 📸 Screenshot
+- 🎬 Playwright Trace
+- 📋 stdout
 
 Playwright traces can be inspected using Trace Viewer:
 
@@ -86,9 +137,11 @@ Playwright traces can be inspected using Trace Viewer:
 playwright show-trace artifacts/traces/<trace-file>.zip
 ```
 
-<img src="docs/images/playwright_trace_example.png" width="600" alt="Playwright Trace Viewer">
+<p align="center">
+  <img src="docs/images/playwright_trace_example.png" width="750" alt="Playwright Trace Viewer">
+</p>
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 ├── artifacts/
@@ -103,6 +156,8 @@ playwright show-trace artifacts/traces/<trace-file>.zip
 ├── config/
 │   └── properties/
 ├── context/
+├── docs/
+│   └── images/
 ├── enums/
 ├── exceptions/
 ├── tests/
@@ -111,7 +166,14 @@ playwright show-trace artifacts/traces/<trace-file>.zip
 │   └── ui/
 ├── utils/
 ├── visitors/
+├── docker-compose.yml
 ├── pytest.ini
 ├── requirements.txt
 └── README.md
 ```
+
+---
+
+<p align="center">
+  <strong>Built with Python ❤️</strong>
+</p>
