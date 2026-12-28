@@ -1,4 +1,3 @@
-
 import os
 
 import pytest
@@ -35,13 +34,12 @@ def is_failed_test_execution(report):
 def is_failed_test_teardown(report, item):
     call_report = getattr(item, "rep_call", None)
     return (
-        report.when == "teardown"
-        and call_report is not None
-        and call_report.failed
+            report.when == "teardown"
+            and call_report is not None
+            and call_report.failed
     )
 
 
-# Adds the environment command-line option.
 def pytest_addoption(parser):
     parser.addoption(
         "--env",
@@ -50,10 +48,25 @@ def pytest_addoption(parser):
         help="Environment: dev or test"
     )
 
+    parser.addoption(
+        "--engine",
+        action="store",
+        default=None,
+        choices=["playwright", "selenium"],
+        help="Browser engine: playwright or selenium"
+    )
+
 
 # Sets the selected environment as an environment variable.
 def pytest_configure(config):
     os.environ["ENV"] = config.getoption("--env")
+
+    engine = config.getoption("--engine")
+
+    if engine:
+        os.environ["ENGINE"] = engine
+    else:
+        os.environ.pop("ENGINE", None)
 
 
 # Prints framework information when the test session starts.
