@@ -1,8 +1,8 @@
 # 🚀 EPAM Python E2E Automation Framework
 
 <p align="center">
-  <strong>A unified automation framework for API, UI and Mobile testing.</strong>
-  <br>
+  **A unified automation framework for API, UI and Mobile testing.**
+
   Built with Python, designed for flexibility and reliable test execution.
 </p>
 
@@ -18,16 +18,16 @@
 
 ## ✨ Features
 
-| | Feature | Description |
-|---|---|---|
-| 🌐 | **Multi-Engine** | Run the same UI tests with Playwright or Selenium. |
-| 🔌 | **API Testing** | Reusable API clients and request handling. |
-| 🖥️ | **UI Testing** | Page-based UI automation. |
-| 📱 | **Mobile Testing** | Dedicated mobile testing structure. |
-| ⚡ | **Parallel Execution** | Execute tests concurrently with pytest-xdist. |
-| 📊 | **Allure Reporting** | Detailed test reports and execution results. |
-| 📸 | **Failure Artifacts** | Automatic screenshots, traces and stdout attachments. |
-| 🐳 | **Selenium Grid** | Remote browser execution with Docker Compose. |
+|     | Feature                | Description                                           |
+| --- | ---------------------- | ----------------------------------------------------- |
+| 🌐  | **Multi-Engine**       | Run the same UI tests with Playwright or Selenium.    |
+| 🔌  | **API Testing**        | Reusable API clients and request handling.            |
+| 🖥️ | **UI Testing**         | Page-based UI automation.                             |
+| 📱  | **Mobile Testing**     | Dedicated mobile testing structure.                   |
+| ⚡   | **Parallel Execution** | Execute tests concurrently with pytest-xdist.         |
+| 📊  | **Allure Reporting**   | Detailed test reports and execution results.          |
+| 📸  | **Failure Artifacts**  | Automatic screenshots, traces and stdout attachments. |
+| 🐳  | **Selenium Grid**      | Remote browser execution with Docker Compose.         |
 
 ## 🛠️ Installation
 
@@ -52,7 +52,9 @@ python -m playwright install
 
 ## ▶️ Running Tests
 
-Run all tests using pytest:
+**🚀 One Test Suite. Two Automation Engines. Zero Code Changes.**
+
+Run your entire UI test suite with either Selenium or Playwright by simply changing a single command-line parameter — no test code modifications required.
 
 ```bash
 # Default configuration
@@ -73,35 +75,11 @@ pytest -n auto --env=dev --engine=selenium
 
 **Available Parameters**
 
-| Parameter | Description | Default |
-|---|---|---|
-| `-n auto` | Parallel execution | - |
-| `--env` | Environment (`dev`, `test`) | `test` |
+| Parameter  | Description                               | Default      |
+| ---------- | ----------------------------------------- | ------------ |
+| `-n auto`  | Parallel execution                        | -            |
+| `--env`    | Environment (`dev`, `test`)               | `test`       |
 | `--engine` | Browser engine (`playwright`, `selenium`) | Config value |
-
-💡 The same test suite supports both Playwright and Selenium. Simply switch the engine using `--engine`, without changing your test cases.
-
-## 🐳 Selenium Grid (Optional)
-
-For remote browser execution, a Selenium Grid setup is available via [Docker Compose](docker-compose.yml).
-
-**Start Selenium Grid with 10 Chrome and 10 Firefox nodes:**
-
-```bash
-docker compose up -d --scale chrome=10 --scale firefox=10
-```
-
-**Grid Console:**
-
-[http://localhost:4444](http://localhost:4444)
-
-**Stop Selenium Grid:**
-
-```bash
-docker compose down
-```
-
-> 💡 Selenium Grid is optional and can be started whenever remote browser execution is needed.
 
 ## 📊 Allure Reports
 
@@ -141,6 +119,10 @@ playwright show-trace artifacts/traces/<trace-file>.zip
   <img src="docs/images/playwright_trace_example.png" width="750" alt="Playwright Trace Viewer">
 </p>
 
+## 🏗️ Architecture Overview
+
+<img src="docs/images/epam_architecture.png" width="65%" alt="EPAM Framework Architecture">
+
 ## 📁 Project Structure
 
 ```text
@@ -172,8 +154,30 @@ playwright show-trace artifacts/traces/<trace-file>.zip
 └── README.md
 ```
 
+## 🐳 Selenium Grid (Optional)
+
+For remote browser execution, a Selenium Grid setup is available via [Docker Compose](docker-compose.yml).
+
+**Start Selenium Grid with 10 Chrome and 10 Firefox nodes:**
+
+```bash
+docker compose up -d --scale chrome=10 --scale firefox=10
+```
+
+**Grid Console:**
+
+[http://localhost:4444](http://localhost:4444)
+
+**Stop Selenium Grid:**
+
+```bash
+docker compose down
+```
+
+Selenium Grid is optional and can be started whenever remote browser execution is needed.
+
 ---
 
 <p align="center">
-  <strong>Built with Python ❤️</strong>
+  **Built with Python ❤️**
 </p>
