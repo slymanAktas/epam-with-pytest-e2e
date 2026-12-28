@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Optional
 
 from clients.api_clients.api_client import ApiClient
+from clients.api_clients.request_logger import RequestLogger
 from clients.browsers.playwright_browser import PlaywrightBrowser
 from config import Config
 from context import TestContext
@@ -41,41 +42,36 @@ class PlaywrightApiClient(ApiClient):
 
         self.api_client.dispose()
 
+    @RequestLogger()
     def get_request(self, endpoint: str, headers=None, params=None, what_i_am_doing=None):
-        self.log_request("GET", endpoint, params, what_i_am_doing)
         response = self.api_client.get(endpoint, headers=headers, params=params)
-        self.log_response(response, what_i_am_doing)
         return response
 
+    @RequestLogger()
     def post_request(self, endpoint: str, headers=None, body=None, what_i_am_doing=None):
-        self.log_request("POST", endpoint, body, what_i_am_doing)
         response = self.api_client.post(endpoint, headers=headers, data=body)
-        self.log_response(response, what_i_am_doing)
         return response
 
+    @RequestLogger()
     def put_request(self, endpoint: str, headers=None, body=None, what_i_am_doing=None):
-        self.log_request("PUT", endpoint, body, what_i_am_doing)
         response = self.api_client.put(endpoint, headers=headers, data=body)
-        self.log_response(response, what_i_am_doing)
         return response
 
+    @RequestLogger()
     def fetch_request(self, endpoint: str, headers=None, body=None, what_i_am_doing=None):
-        self.log_request("FETCH", endpoint, body, what_i_am_doing)
         response = self.api_client.fetch(endpoint, headers=headers, data=body)
-        self.log_response(response, what_i_am_doing)
         return response
 
+    @RequestLogger()
     def delete_request(self, endpoint: str, headers=None, params=None, what_i_am_doing=None):
-        self.log_request("DELETE", endpoint, params, what_i_am_doing)
         response = self.api_client.delete(endpoint, headers=headers, params=params)
-        self.log_response(response, what_i_am_doing)
         return response
 
     def status(self, response) -> bool:
         return response.status
 
     def is_ok(self, response) -> bool:
-        return str(response.status_text).startswith("2")
+        return str(response.status).startswith("2")
 
     def log_request(self, method, url, body, what_i_am_doing):
         print(f"\n========== {what_i_am_doing} - REQUEST ==========")
@@ -84,8 +80,6 @@ class PlaywrightApiClient(ApiClient):
 
         if body:
             print(f"Body:\n{json.dumps(body, indent=4, ensure_ascii=False)}")
-
-        print("=================================")
 
     def log_response(self, response, what_i_am_doing):
         print(f"\n========== {what_i_am_doing} - RESPONSE ==========")
@@ -96,5 +90,3 @@ class PlaywrightApiClient(ApiClient):
             print(f"Body:\n{json.dumps(body, indent=4, ensure_ascii=False)}")
         except (ValueError, TypeError):
             print(f"Body:\n{response.text()}")
-
-        print("==================================")

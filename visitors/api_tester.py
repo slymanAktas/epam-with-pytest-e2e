@@ -1,3 +1,4 @@
+from components.services.login_service import LoginService
 from components.services.register_service import RegisterService
 from .tester import Tester
 
@@ -7,7 +8,8 @@ class ApiTester(Tester):
         return register_service.register(self)
 
     def login(self):
-        pass
+        login_service = LoginService()
+        return login_service.login(self)
 
     def logout(self):
         pass
@@ -23,4 +25,17 @@ class ApiTester(Tester):
 
     def edit_task(self):
         pass
+
+    def registration_credential(self):
+        return {
+            "email": self.email,
+            "password": self.password,
+            "name": self.name
+        }
+
+    def login_credential(self):
+        return {
+            "email": self.email,
+            "password": self.password
+        }
 

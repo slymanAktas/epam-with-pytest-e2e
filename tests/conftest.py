@@ -46,7 +46,7 @@ def pytest_addoption(parser):
     parser.addoption(
         "--env",
         action="store",
-        default="dev",
+        default="test",
         help="Environment: dev or test"
     )
 

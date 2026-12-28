@@ -45,9 +45,4 @@ class Visitor(ABC):
         if self.api_client is not None:
             self.api_client.close()
 
-    def to_dict(self):
-        return {
-            "email": self.email,
-            "password": self.password,
-            "name": self.name
-        }
+
