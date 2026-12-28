@@ -98,7 +98,7 @@ allure generate allure-results --clean -o allure-report
 ```
 
 <p align="center">
-  <img src="docs/images/allure_example.png" width="750" alt="Allure Report">
+  <img src="docs/images/allure_example.png" width="100%" alt="Allure Report">
 </p>
 
 ## 🔍 Failure Artifacts
@@ -116,12 +116,12 @@ playwright show-trace artifacts/traces/<trace-file>.zip
 ```
 
 <p align="center">
-  <img src="docs/images/playwright_trace_example.png" width="750" alt="Playwright Trace Viewer">
+  <img src="docs/images/playwright_trace_example.png" width="100%" alt="Playwright Trace Viewer">
 </p>
 
 ## 🏗️ Architecture Overview
 
-<img src="docs/images/epam_architecture.png" width="65%" alt="EPAM Framework Architecture">
+<img src="docs/images/epam_architecture.png" width="100%" alt="EPAM Framework Architecture">
 
 ## 📁 Project Structure
 
