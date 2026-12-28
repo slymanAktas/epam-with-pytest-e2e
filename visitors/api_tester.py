@@ -1,8 +1,10 @@
+from components.services.register_service import RegisterService
 from .tester import Tester
 
 class ApiTester(Tester):
     def register(self):
-        pass
+        register_service = RegisterService()
+        return register_service.register(self)
 
     def login(self):
         pass
